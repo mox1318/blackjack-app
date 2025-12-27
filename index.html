@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Blackjack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Start/Profile Screen Overlay -->
+        <div id="start-screen" class="overlay">
+            <div class="modal-content">
+                <h2>Welcome to Blackjack</h2>
+
+                <div class="form-group">
+                    <label for="profile-name">Player Name</label>
+                    <input type="text" id="profile-name" placeholder="Enter your name" value="Player">
+                </div>
+
+                <div class="form-group">
+                    <label for="deck-count">Number of Decks</label>
+                    <select id="deck-count">
+                        <option value="1">1 Deck</option>
+                        <option value="2">2 Decks</option>
+                        <option value="4">4 Decks</option>
+                        <option value="6" selected>6 Decks</option>
+                        <option value="8">8 Decks</option>
+                    </select>
+                </div>
+
+                <div class="profile-list" id="profile-list">
+                    <!-- Saved profiles will appear here -->
+                </div>
+
+                <button id="btn-start-game" class="action-btn primary large">Start Game</button>
+            </div>
+        </div>
+
+        <header>
+            <div class="header-left">
+                <h1>Blackjack</h1>
+                <span class="profile-display" id="profile-display">Guest</span>
+            </div>
+            <div class="stats">
+                <div class="balance-box">
+                    <span>Balance</span>
+                    <strong id="balance-display">$1000</strong>
+                </div>
+                <!-- Hidden wins/losses for now, can be re-enabled if needed or shown in profile -->
+            </div>
+        </header>
+
+        <main class="game-table">
+            <div class="hand-area" id="dealer-area">
+                <h2>Dealer's Hand <span class="score" id="dealer-score"></span></h2>
+                <div class="cards-container" id="dealer-cards">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+
+            <div class="message-area" id="message-area">
+                <p id="game-message">Place your bet to start</p>
+            </div>
+
+            <div class="hand-area" id="player-area">
+                <h2>Your Hand <span class="score" id="player-score"></span></h2>
+                <div class="cards-container" id="player-cards">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+        </main>
+
+        <div class="controls-area">
+            <!-- Betting Controls -->
+            <div id="betting-controls" class="controls-group">
+                <div class="bet-input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="bet-amount" value="10" min="1" max="1000">
+                </div>
+                <button id="btn-place-bet" class="action-btn primary">Place Bet</button>
+            </div>
+
+            <!-- Game Actions -->
+            <div id="game-controls" class="controls-group hidden">
+                <button id="btn-hit" class="action-btn secondary">Hit</button>
+                <button id="btn-stand" class="action-btn secondary">Stand</button>
+                <button id="btn-deal" class="action-btn primary hidden">Next Hand</button>
+                <!-- Replaces old deal button -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
